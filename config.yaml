@@ -1,0 +1,47 @@
+seed: 42
+
+itemcf:
+  min_item_users: 2    # 物品过滤阈值：默认只保留被 >=2 个用户交互过的物品参与 ItemCF
+  topk_neighbors: 200  # 每个物品保留 Top-K 最相似邻居
+  topn_candidates: 100 # 为每个用户生成 Top-N 候选
+
+popularity:
+  topn_candidates: 100 # 热门度 baseline 每用户候选数
+
+svd:
+  n_factors: 100        # surprise SVD 隐因子维度
+  n_epochs: 20          # SGD 训练轮数
+  topn_candidates: 100  # 为每个可评估用户生成 Top-N 候选
+
+eval:
+  k_list: [10, 20, 50]  # 召回评估 K 值（SPEC §2.3 锁定）
+  min_train_history: 3  # 可评估用户门槛：train 期历史 >= 该值（SPEC §2.3 锁定）
+
+ranking:
+  pos_score_threshold: 4  # 正样本标签：valid 期真实交互且 Score>=该值（SPEC §2.4 锁定）
+  neg_pos_ratio: 4         # 负:正采样比例（SPEC §2.4 锁定 1:4）
+  ranker: hgb              # 默认排序器（SPEC §2.4 锁定），logistic|hgb|lightgbm|xgboost 可选
+  holdout_frac: 0.2        # valid 内部切出的 holdout 比例，用于诚实的 AUC/PR-AUC 评估
+  excluded_features:       # 训练时排除的特征列（不删 4a 特征文件，保留可复现）
+    - item_helpfulness_ratio  # reports/auc_diagnosis.md: 单特征AUC=0.7337, 疑似泄漏来源, 剔除待验证
+  hgb:
+    max_iter: 100
+  logistic:
+    max_iter: 1000
+    C: 1.0
+  lightgbm:
+    n_estimators: 100
+  xgboost:
+    n_estimators: 100
+
+# 探索性实验：hard negative 采样（可回退，不影响上面 ranking 的既定口径）
+hard_negative_experiment:
+  n_pop_buckets: 10  # 物品热度(item_hist_count)分桶数，qcut 十分位，用于按热度就近采负样本
+
+rerank:
+  top_k_candidates: 50   # 对排序层(hgb)输出的 Top-K 候选做 MMR（SPEC §2.5 锁定）
+  top_n_final: 10         # MMR 最终输出条数（SPEC §2.5 锁定）
+  lambda_mmr: 0.7          # MMR 得分 = λ·相关性 - (1-λ)·多样性惩罚，默认 0.7（SPEC §2.5 锁定）
+  text_max_words: 200      # 每条评论 Text 截断词数，控噪声与计算量（SPEC §2.5）
+  relevance_normalize: per_user_minmax  # hgb 原始分布右偏严重(诊断见 reports/rerank_eval.md)，
+                                          # 在每个用户自己的 Top-K 候选内做 min-max 归一化后再喂给 MMR

@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.claude/
+
+# 原始数据不进仓库，但保留 .gitkeep 以维持目录结构
+data/*
+!data/.gitkeep
+
+# 中间产物可由 build_dataset.py 一键重新生成，不进仓库
+artifacts/*
+!artifacts/.gitkeep
+
+# 交付用压缩包，不进仓库
+*.zip
