@@ -1,6 +1,6 @@
 # Amazon 基于评论的ItemCF-based推荐系统
 
-轻量化、可离线训练、可公开复现的推荐系统，全链路 **ItemCF 召回 → 排序（HGB）→ 重排（MMR）**。数据：56.1 万条用户-商品交互（去重后）、25.6 万用户、7.4 万商品，密度约 3×10⁻⁵（极度稀疏），68.5% 用户仅有 1 条评论。全部代码在 3080Ti 上可复现（随机种子固定）。数字来源：[`docs/SPEC.md`](docs/SPEC.md) §1、[`reports/data_audit.md`](reports/data_audit.md)。
+轻量化、可离线训练、可公开复现的推荐系统，全链路 **ItemCF 召回 → 排序（HGB）→ 重排（MMR）→ 端到端**。数据：56.1 万条用户-商品交互（去重后）、25.6 万用户、7.4 万商品，密度约 3×10⁻⁵（极度稀疏），68.5% 用户仅有 1 条评论。全部代码在 3080Ti 上可复现（随机种子固定）。数字来源：[`docs/SPEC.md`](docs/SPEC.md) §1、[`reports/data_audit.md`](reports/data_audit.md)。
 
 完整决策依据与实验存档见 [`docs/SPEC.md`](docs/SPEC.md)（含 v1.1→v1.18 完整决策演进史）与 [`reports/project_summary.md`](reports/project_summary.md)（项目整合分析报告，本 README 的详细版）。
 
