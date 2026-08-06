@@ -27,7 +27,7 @@
 ## 架构
 
 1. **召回（ItemCF）**：scipy 稀疏矩阵自实现，余弦相似度 + IUF（惩罚活跃用户），物品共现过滤阈值≥2，Top-100 候选，对比热门度 baseline 与 surprise SVD baseline。
-2. **排序（HGB）**：sklearn `HistGradientBoostingClassifier`，valid 期训练，正样本=真实交互且 Score≥4 且在 ItemCF 候选池中，负样本 1:4 采样，特征含用户/物品历史统计 + ItemCF 分数/排名，严格防止特征时间穿越。
+2. **排序（LightGBM/HGB）**：sklearn `HistGradientBoostingClassifier`，valid 期训练，正样本=真实交互且 Score≥4 且在 ItemCF 候选池中，负样本 1:4 采样，特征含用户/物品历史统计 + ItemCF 分数/排名，严格防止特征时间穿越。
 3. **重排（MMR）**：对排序后 Top-50 做 MMR（λ=0.7），多样性用 Summary+Text 的 TF-IDF 内容相似度，输出最终 Top-10。
 4. **端到端**：`run_pipeline.py` 按序调用以上分步脚本、不重新实现任何计算逻辑；test 只在最终评估用一次。
 
